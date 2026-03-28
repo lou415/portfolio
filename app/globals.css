@@ -2,26 +2,38 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+.cursor-blink {
+  animation: cursor-blink 1s step-end infinite;
+}
+
+@keyframes blob-drift {
+  0%   { transform: translate(-50%, -50%) translate(0px,   0px)   scale(1); }
+  25%  { transform: translate(-50%, -50%) translate(36px,  -28px) scale(1.06); }
+  50%  { transform: translate(-50%, -50%) translate(-18px, 22px)  scale(0.97); }
+  75%  { transform: translate(-50%, -50%) translate(24px,  14px)  scale(1.03); }
+  100% { transform: translate(-50%, -50%) translate(0px,   0px)   scale(1); }
+}
+
+.blob-animate {
+  animation: blob-drift 20s ease-in-out infinite;
+}
+
+/* Only animate blob when user has no motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .blob-animate {
+    animation: none;
   }
 }
